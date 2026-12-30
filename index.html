@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTool BD - সহজ ক্যালকুলেটর ও টুলস</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #006a4e, #009966);
+            color: #fff;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .ad-banner {
+            background: #ffffff;
+            border: 2px dashed #bbb;
+            text-align: center;
+            padding: 15px;
+            margin: 15px 0;
+            color: #777;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .tab-btn {
+            background: #fff;
+            border: 2px solid #006a4e;
+            color: #006a4e;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: #006a4e;
+            color: #fff;
+        }
+        .tool-card {
+            display: none;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .tool-card.active {
+            display: block;
+        }
+        .tool-card h2 {
+            color: #006a4e;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        button.action-btn {
+            background: #006a4e;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        button.action-btn:hover {
+            background: #00503a;
+        }
+        .secondary-btn {
+            background: #e0f2ec;
+            color: #006a4e;
+            border: 1px solid #006a4e;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-left: 5px solid #006a4e;
+            border-radius: 5px;
+            font-size: 16px;
+            display: none;
+        }
+        .gpa-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .gpa-row input {
+            flex: 2;
+        }
+        .gpa-row select {
+            flex: 1.5;
+        }
+        .remove-btn {
+            background: #ff4d4d;
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #222;
+            color: #ccc;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SmartTool BD</h1>
+    <p>প্রতিদিনের দরকারি ক্যালকুলেটর ও ইউনিট কনভার্টার (বিনামূল্যে ব্যবহার করুন)</p>
+</header>
+
+<div class="container">
+    <!-- টপ অ্যাড ব্যানার (AdSense এর জন্য) -->
+    <div class="ad-banner">
+        📢 বিজ্ঞাপনের জায়গা (Google AdSense কোড এখানে বসান)
+    </div>
+
+    <!-- ট্যাব বাটন -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('age-tool', this)">🎂 বয়স ক্যালকুলেটর</button>
+        <button class="tab-btn" onclick="openTab('gpa-tool', this)">🎓 জিপিএ ক্যালকুলেটর</button>
+        <button class="tab-btn" onclick="openTab('unit-tool', this)">📏 ইউনিট কনভার্টার</button>
+    </div>
+
+    <!-- টুল ১: বয়স ক্যালকুলেটর -->
+    <div id="age-tool" class="tool-card active">
+        <h2>বয়স ক্যালকুলেটর (Age Calculator)</h2>
+        <div class="form-group">
+            <label for="dob">আপনার জন্মতারিখ দিন:</label>
+            <input type="date" id="dob">
+        </div>
+        <button class="action-btn" onclick="calculateAge()">বয়স হিসাব করুন</button>
+        <div id="age-result" class="result-box"></div>
+    </div>
+
+    <!-- টুল ২: জিপিএ ক্যালকুলেটর -->
+    <div id="gpa-tool" class="tool-card">
+        <h2>জিপিএ ক্যালকুলেটর (BD Education Board)</h2>
+        <div id="subjects-container">
+            <div class="gpa-row">
+                <input type="text" placeholder="বিষয়ের নাম (যেমন: বাংলা)">
+                <select class="grade-select">
+                    <option value="5.00">A+ (80-100) - 5.00</option>
+                    <option value="4.00">A (70-79) - 4.00</option>
+                    <option value="3.50">A- (60-69) - 3.50</option>
+                    <option value="3.00">B (50-59) - 3.00</option>
+                    <option value="2.00">C (40-49) - 2.00</option>
+                    <option value="1.00">D (33-39) - 1.00</option>
+                    <option value="0.00">F (0-32) - 0.00</option>
+                </select>
+                <button class="remove-btn" onclick="removeRow(this)">X</button>
+            </div>
+        </div>
+        <button class="secondary-btn" onclick="addSubjectRow()">+ নতুন বিষয় যোগ করুন</button>
+        <button class="action-btn" onclick="calculateGPA()">জিপিএ হিসাব করুন</button>
+        <div id="gpa-result" class="result-box"></div>
+    </div>
+
+    <!-- টুল ৩: ইউনিট কনভার্টার -->
+    <div id="unit-tool" class="tool-card">
+        <h2>ইউনিট কনভার্টার (Unit Converter)</h2>
+        <div class="form-group">
+            <label for="conv-type">কিসে পরিবর্তন করতে চান?</label>
+            <select id="conv-type" onchange="convertUnit()">
+                <option value="ft-to-m">ফিট (Feet) থেকে মিটার (Meter)</option>
+                <option value="in-to-cm">ইঞ্চি (Inch) থেকে সেন্টিমিটার (CM)</option>
+                <option value="kg-to-g">কেজি (KG) থেকে গ্রাম (Gram)</option>
+                <option value="kg-to-lb">কেজি (KG) থেকে পাউন্ড (Pound)</option>
+                <option value="c-to-f">সেলসিয়াস (°C) থেকে ফারেনহাইট (°F)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="conv-input">মান লিখুন:</label>
+            <input type="number" id="conv-input" placeholder="সংখ্যা লিখুন..." oninput="convertUnit()">
+        </div>
+        <div id="unit-result" class="result-box"></div>
+    </div>
+
+    <!-- বটম অ্যাড ব্যানার (AdSense এর জন্য) -->
+    <div class="ad-banner">
+        📢 বিজ্ঞাপনের জায়গা (Google AdSense কোড এখানে বসান)
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 SmartTool BD | সর্বস্বত্ব সংরক্ষিত</p>
+</footer>
+
+<script>
+    // ট্যাব পরিবর্তন করার ফাংশন
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.tool-card').forEach(card => card.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // বয়স ক্যালকুলেটর
+    function calculateAge() {
+        const dobInput = document.getElementById('dob').value;
+        const resultBox = document.getElementById('age-result');
+        if (!dobInput) {
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = 'দয়া করে আপনার জন্মতারিখ সিলেক্ট করুন।';
+            return;
+        }
+        const dob = new Date(dobInput);
+        const today = new Date();
+        if (dob > today) {
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = 'ভবিষ্যতের তারিখ দেওয়া যাবে না!';
+            return;
+        }
+        let years = today.getFullYear() - dob.getFullYear();
+        let months = today.getMonth() - dob.getMonth();
+        let days = today.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months--;
+            days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        }
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `আপনার বর্তমান বয়স: <strong>${years} বছর, ${months} মাস, ${days} দিন</strong>।`;
+    }
+
+    // জিপিএ ক্যালকুলেটর
+    function addSubjectRow() {
+        const container = document.getElementById('subjects-container');
+        const row = document.createElement('div');
+        row.className = 'gpa-row';
+        row.innerHTML = `
+            <input type="text" placeholder="বিষয়ের নাম">
+            <select class="grade-select">
+                <option value="5.00">A+ (80-100) - 5.00</option>
+                <option value="4.00">A (70-79) - 4.00</option>
+                <option value="3.50">A- (60-69) - 3.50</option>
+                <option value="3.00">B (50-59) - 3.00</option>
+                <option value="2.00">C (40-49) - 2.00</option>
+                <option value="1.00">D (33-39) - 1.00</option>
+                <option value="0.00">F (0-32) - 0.00</option>
+            </select>
+            <button class="remove-btn" onclick="removeRow(this)">X</button>
+        `;
+        container.appendChild(row);
+    }
+
+    function removeRow(btn) {
+        const rows = document.querySelectorAll('.gpa-row');
+        if (rows.length > 1) {
+            btn.parentElement.remove();
+        } else {
+            alert('অন্তত একটি বিষয় থাকতে হবে!');
+        }
+    }
+
+    function calculateGPA() {
+        const selects = document.querySelectorAll('.grade-select');
+        const resultBox = document.getElementById('gpa-result');
+        let total = 0;
+        let failed = false;
+
+        selects.forEach(select => {
+            const val = parseFloat(select.value);
+            if (val === 0) failed = true;
+            total += val;
+        });
+
+        resultBox.style.display = 'block';
+        if (failed) {
+            resultBox.innerHTML = `ফলাফল: <strong style="color:red;">ফেল (F) - GPA: 0.00</strong>`;
+        } else {
+            const gpa = (total / selects.length).toFixed(2);
+            resultBox.innerHTML = `আপনার মোট জিপিএ (GPA): <strong>${gpa}</strong> (পাস)`;
+        }
+    }
+
+    // ইউনিট কনভার্টার
+    function convertUnit() {
+        const type = document.getElementById('conv-type').value;
+        const val = parseFloat(document.getElementById('conv-input').value);
+        const resultBox = document.getElementById('unit-result');
+
+        if (isNaN(val)) {
+            resultBox.style.display = 'none';
+            return;
+        }
+
+        let output = '';
+        if (type === 'ft-to-m') output = `${val} ফিট = <strong>${(val * 0.3048).toFixed(3)} মিটার</strong>`;
+        else if (type === 'in-to-cm') output = `${val} ইঞ্চি = <strong>${(val * 2.54).toFixed(2)} সেন্টিমিটার</strong>`;
+        else if (type === 'kg-to-g') output = `${val} কেজি = <strong>${(val * 1000).toFixed(0)} গ্রাম</strong>`;
+        else if (type === 'kg-to-lb') output = `${val} কেজি = <strong>${(val * 2.20462).toFixed(2)} পাউন্ড</strong>`;
+        else if (type === 'c-to-f') output = `${val} °C = <strong>${((val * 9/5) + 32).toFixed(2)} °F</strong>`;
+
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = output;
+    }
+</script>
+
+</body>
+</html>
